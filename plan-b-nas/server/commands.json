@@ -1,0 +1,195 @@
+{
+  "_doc": "方案 B 权威命令表（NAS 服务端用）。B 独立设计，不复制 A 的 16 条/53 词条。字段：id=命令标识；label=中文名；cat=分组（界面展示）；patterns=槽位正则（对归一化文本做整句匹配，命名组 {n} 填入 actions，可带前后缀礼貌词）；say=无槽位说法（字符串，或 {\"text\":..., \"actions\":[...]} 覆盖动作）；actions=B 自有 DSL 动作序列（按顺序执行，遇失败即停）；params=参数规则（数值：min/max/clamp/default；枚举：map/default）；cap=所需能力；risk=safe/confirm。改完本文件重启服务端或发 SIGHUP 即可，端侧无需重装。",
+  "version": 1,
+  "wake": {"label": "唤醒", "say": ["龙猫龙猫"]},
+  "apps": {
+    "settings": {"pkg": "com.android.settings", "name": "设置"},
+    "music": {"pkg": "github.paroj.dsub2000", "name": "音乐"},
+    "cast": {"pkg": "com.weenas.castbay", "name": "投屏"},
+    "tomato": {"pkg": "org.nsh07.pomodoro", "name": "番茄时钟"}
+  },
+  "commands": [
+    {
+      "id": "shutdown", "label": "关机", "cat": "系统",
+      "say": ["关机", "关闭设备", "把设备关掉", "关掉设备", "关闭主机", "把机器关掉", "设备关机", "把叮当关掉", "关闭机器", "关掉机器"],
+      "actions": ["power.shutdown"], "cap": "root", "risk": "confirm"
+    },
+    {
+      "id": "confirm_yes", "label": "确认", "cat": "系统",
+      "say": ["确认", "确定", "是的", "对", "对的", "好的", "好", "嗯", "没问题", "确认关机", "确定关机", "确认关闭", "可以的", "没错"],
+      "actions": [], "cap": "base", "risk": "safe",
+      "note": "通用确认：仅用于端侧 CONFIRM 窗口（dsl 为空）；无挂起确认时端侧忽略"
+    },
+    {
+      "id": "cancel", "label": "取消", "cat": "控制",
+      "say": ["取消", "算了", "不用了", "不听了", "没事了", "退出聆听", "关闭聆听", "取消吧", "别听了", "不用"],
+      "actions": ["cancel"], "cap": "base", "risk": "safe"
+    },
+    {
+      "id": "listen_again", "label": "继续听", "cat": "控制",
+      "say": ["继续听", "再听一次", "再听一遍", "继续聆听", "还有", "继续说吧", "再听一下", "接着说"],
+      "actions": ["listen"], "cap": "base", "risk": "safe"
+    },
+    {
+      "id": "screen_off", "label": "息屏", "cat": "系统",
+      "say": ["息屏", "关屏", "关闭屏幕", "熄灭屏幕", "把屏幕关掉", "关掉屏幕", "把屏幕关了", "屏幕关掉", "关闭显示屏", "把屏幕熄灭", "把屏幕关一下"],
+      "actions": ["screen.off"], "cap": "root|admin", "risk": "safe"
+    },
+    {
+      "id": "home", "label": "回到桌面", "cat": "系统",
+      "say": ["回桌面", "回到桌面", "回到主界面", "回到主屏幕", "回主界面", "退出应用", "退出当前应用", "返回桌面", "回到首页", "回首页", "返回主界面", "回到主页"],
+      "actions": ["home"], "cap": "base", "risk": "safe"
+    },
+    {
+      "id": "back", "label": "返回", "cat": "系统",
+      "say": ["返回", "返回上一层", "返回上一级", "后退", "返回上一步", "退回去"],
+      "actions": ["back"], "cap": "base", "risk": "safe"
+    },
+    {
+      "id": "play_pause", "label": "播放/暂停", "cat": "媒体",
+      "say": ["播放", "暂停", "暂停播放", "继续播放", "开始播放", "暂停一下", "播放暂停", "继续放", "暂停音乐", "继续播放音乐", "接着播放"],
+      "actions": ["media.key play_pause"], "cap": "base", "risk": "safe"
+    },
+    {
+      "id": "next_track", "label": "下一首", "cat": "媒体",
+      "say": ["下一首", "下一曲", "下一首歌", "切歌", "换一首", "换首歌", "切到下一首", "下一首歌曲"],
+      "actions": ["media.key next"], "cap": "base", "risk": "safe"
+    },
+    {
+      "id": "prev_track", "label": "上一首", "cat": "媒体",
+      "say": ["上一首", "上一曲", "上一首歌", "上一首歌曲", "切回上一首", "回到上一首"],
+      "actions": ["media.key prev"], "cap": "base", "risk": "safe"
+    },
+    {
+      "id": "volume_set", "label": "设置音量", "cat": "媒体",
+      "patterns": [
+        "(?:把)?(?:音量|声音)(?:调到|调成|设为|设置到|设置为|设成|调至|调为)(?:百分之)?(?P<n>\\d{1,3}|[零〇一二两三四五六七八九十百千]+|一半)%?"
+      ],
+      "say": [
+        "音量调到三十", "把音量设为五十", "把音量调到百分之五十",
+        {"text": "音量调到最大", "actions": ["volume.set music 100"]},
+        {"text": "声音调到最大", "actions": ["volume.set music 100"]},
+        {"text": "音量开到最大", "actions": ["volume.set music 100"]},
+        {"text": "声音开到最大", "actions": ["volume.set music 100"]},
+        {"text": "音量调到最小", "actions": ["volume.set music 0"]},
+        {"text": "声音调到最小", "actions": ["volume.set music 0"]},
+        {"text": "音量开到最小", "actions": ["volume.set music 0"]},
+        {"text": "声音开到最小", "actions": ["volume.set music 0"]}
+      ],
+      "actions": ["volume.set music {n}"],
+      "params": {"n": {"min": 0, "max": 100, "clamp": true}},
+      "cap": "base", "risk": "safe"
+    },
+    {
+      "id": "vol_up", "label": "音量加", "cat": "媒体",
+      "patterns": [
+        "(?:把)?(?:声音|音量)(?:调大|调高|增大|加大|提高|开大|放大)(?P<n>一点|一些|一下|很多|大很多|多点|点)?"
+      ],
+      "say": [
+        "大声一点", "大一点", "大一点声", "声音大一点", "音量大一点", "音量加一点", "音量加", "调大音量", "把声音调大",
+        "声音太小了", "听不清", "太小声了", "大点声", "再大点声", "声音大一些", "提高音量", "音量高一点", "声音大点", "大声点",
+        {"text": "声音大很多", "actions": ["volume.delta music 3"]},
+        {"text": "大声很多", "actions": ["volume.delta music 3"]},
+        {"text": "大很多声", "actions": ["volume.delta music 3"]},
+        {"text": "音量加很多", "actions": ["volume.delta music 3"]}
+      ],
+      "actions": ["volume.delta music {n}"],
+      "params": {"n": {"map": {"一点": 1, "一些": 1, "一下": 1, "多点": 1, "点": 1, "很多": 3, "大很多": 3}, "default": 1}},
+      "cap": "base", "risk": "safe"
+    },
+    {
+      "id": "vol_down", "label": "音量减", "cat": "媒体",
+      "patterns": [
+        "(?:把)?(?:声音|音量)(?:调小|调低|减小|降低|关小|缩小|减)(?P<n>一点|一些|一下|很多|小很多|多点|点)?"
+      ],
+      "say": [
+        "小声一点", "小一点", "小一点声", "声音小一点", "音量小一点", "音量减一点", "音量减", "调小音量", "把声音调小",
+        "太吵了", "声音太大了", "小点声", "再小点声", "轻一点", "降低音量", "音量低一点", "声音小点", "小声点",
+        {"text": "声音小很多", "actions": ["volume.delta music -3"]},
+        {"text": "小声很多", "actions": ["volume.delta music -3"]},
+        {"text": "音量减很多", "actions": ["volume.delta music -3"]}
+      ],
+      "actions": ["volume.delta music -{n}"],
+      "params": {"n": {"map": {"一点": 1, "一些": 1, "一下": 1, "多点": 1, "点": 1, "很多": 3, "小很多": 3}, "default": 1}},
+      "cap": "base", "risk": "safe"
+    },
+    {
+      "id": "mute", "label": "静音", "cat": "媒体",
+      "say": ["静音", "关闭声音", "静音模式", "把声音关掉", "关掉声音", "声音关掉", "静音播放"],
+      "actions": ["volume.mute music"], "cap": "base", "risk": "safe"
+    },
+    {
+      "id": "brightness_set", "label": "设置亮度", "cat": "显示",
+      "patterns": [
+        "(?:把)?(?:屏幕)?亮度(?:调到|调成|设为|设置到|设置为|设成|调至|调为)(?:百分之)?(?P<n>\\d{1,3}|[零〇一二两三四五六七八九十百千]+|一半)%?",
+        "(?:把)?屏幕(?:调到|调成|设为)(?:百分之)?(?P<n>\\d{1,3}|[零〇一二两三四五六七八九十百千]+|一半)%?"
+      ],
+      "say": [
+        "亮度调到六十", "把亮度设为一半", "亮度调到百分之五十", "亮度调成一半",
+        {"text": "亮度调到最大", "actions": ["brightness.set 100"]},
+        {"text": "亮度调到最亮", "actions": ["brightness.set 100"]},
+        {"text": "屏幕调到最亮", "actions": ["brightness.set 100"]},
+        {"text": "亮度调到最小", "actions": ["brightness.set 0"]},
+        {"text": "亮度调到最暗", "actions": ["brightness.set 0"]},
+        {"text": "屏幕调到最暗", "actions": ["brightness.set 0"]}
+      ],
+      "actions": ["brightness.set {n}"],
+      "params": {"n": {"min": 0, "max": 100, "clamp": true}},
+      "cap": "perm:WRITE_SETTINGS", "risk": "safe"
+    },
+    {
+      "id": "bright_up", "label": "亮一点", "cat": "显示",
+      "patterns": [
+        "(?:把)?(?:屏幕|亮度)(?:调亮|亮|调高|提高|增加)(?P<n>一点|一些|一下|很多|亮很多|多点|点)?"
+      ],
+      "say": [
+        "亮一点", "调亮一些", "调亮一点", "亮一些", "屏幕亮一点", "屏幕调亮", "太暗了", "屏幕太暗了", "调亮屏幕", "再亮一点",
+        "屏幕亮一些", "亮度高一点",
+        {"text": "亮很多", "actions": ["brightness.delta 50"]},
+        {"text": "调亮很多", "actions": ["brightness.delta 50"]},
+        {"text": "屏幕亮很多", "actions": ["brightness.delta 50"]},
+        {"text": "亮度调高很多", "actions": ["brightness.delta 50"]}
+      ],
+      "actions": ["brightness.delta {n}"],
+      "params": {"n": {"map": {"一点": 25, "一些": 25, "一下": 25, "多点": 25, "点": 25, "很多": 50, "亮很多": 50}, "default": 25}},
+      "cap": "perm:WRITE_SETTINGS", "risk": "safe"
+    },
+    {
+      "id": "bright_down", "label": "暗一点", "cat": "显示",
+      "patterns": [
+        "(?:把)?(?:屏幕|亮度)(?:调暗|暗|调低|降低|减少|关小)(?P<n>一点|一些|一下|很多|暗很多|多点|点)?"
+      ],
+      "say": [
+        "暗一点", "调暗一些", "调暗一点", "暗一些", "屏幕暗一点", "屏幕调暗", "太亮了", "屏幕太亮了", "调暗屏幕", "再暗一点",
+        "屏幕暗一些", "亮度低一点",
+        {"text": "暗很多", "actions": ["brightness.delta -50"]},
+        {"text": "调暗很多", "actions": ["brightness.delta -50"]},
+        {"text": "屏幕暗很多", "actions": ["brightness.delta -50"]},
+        {"text": "亮度调低很多", "actions": ["brightness.delta -50"]}
+      ],
+      "actions": ["brightness.delta -{n}"],
+      "params": {"n": {"map": {"一点": 25, "一些": 25, "一下": 25, "多点": 25, "点": 25, "很多": 50, "暗很多": 50}, "default": 25}},
+      "cap": "perm:WRITE_SETTINGS", "risk": "safe"
+    },
+    {
+      "id": "open_settings", "label": "打开设置", "cat": "应用",
+      "say": ["打开设置", "进设置", "进入设置", "打开系统设置", "进入系统设置", "设置", "系统设置"],
+      "actions": ["app.launch settings"], "cap": "base", "risk": "safe"
+    },
+    {
+      "id": "open_music", "label": "打开音乐", "cat": "应用",
+      "say": ["打开音乐", "进音乐", "进入音乐", "打开音乐播放器", "启动音乐", "听音乐"],
+      "actions": ["app.launch music"], "cap": "base", "risk": "safe"
+    },
+    {
+      "id": "open_cast", "label": "打开投屏", "cat": "应用",
+      "say": ["打开投屏", "开始投屏", "进投屏", "启动投屏", "打开投屏应用", "投屏"],
+      "actions": ["app.launch cast"], "cap": "base", "risk": "safe"
+    },
+    {
+      "id": "open_tomato", "label": "打开番茄时钟", "cat": "应用",
+      "say": ["打开番茄时钟", "番茄时钟", "打开番茄钟", "番茄钟", "开始番茄钟", "启动番茄时钟"],
+      "actions": ["app.launch tomato"], "cap": "base", "risk": "safe"
+    }
+  ]
+}

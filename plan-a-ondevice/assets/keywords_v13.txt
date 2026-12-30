@@ -1,0 +1,61 @@
+l óng m āo l óng m āo :2.0 #0.08 @wake
+g uān j ī :1.6 #0.14 @shutdown
+q uè r èn g uān j ī :1.6 #0.14 @confirm_shutdown
+q uè r èn :1.6 #0.14 @confirm_shutdown
+q uè d ìng :1.6 #0.14 @confirm_shutdown
+q uè d ìng g uān j ī :1.6 #0.14 @confirm_shutdown
+x ī p íng :1.6 #0.14 @screen_off
+g uān p íng :1.6 #0.14 @screen_off
+s uǒ p íng :1.6 #0.14 @screen_off
+g uān b ì p íng m ù :1.6 #0.14 @screen_off
+x ī m iè p íng m ù :1.6 #0.14 @screen_off
+b ō f àng :1.6 #0.14 @play_pause
+z àn t íng :1.6 #0.14 @play_pause
+z àn t íng b ō f àng :1.6 #0.14 @play_pause
+j ì x ù b ō f àng :1.6 #0.14 @play_pause
+k āi sh ǐ b ō f àng :1.6 #0.14 @play_pause
+j ì x ù :1.6 #0.14 @play_pause
+t íng y ī x ià :1.6 #0.14 @play_pause
+x ià y ī sh ǒu :1.6 #0.14 @next
+x ià y ī q ū :1.6 #0.14 @next
+x ià y ī sh ǒu g ē :1.6 #0.14 @next
+q iè g ē :1.6 #0.14 @next
+h uàn y ī sh ǒu :1.6 #0.14 @next
+sh àng y ī sh ǒu :1.6 #0.14 @prev
+sh àng y ī q ū :1.6 #0.14 @prev
+sh àng y ī sh ǒu g ē :1.6 #0.14 @prev
+y īn l iàng j iā :1.6 #0.14 @vol_up
+d à d iǎn sh ēng :1.6 #0.14 @vol_up
+y īn l iàng d à y ī d iǎn :1.6 #0.14 @vol_up
+d iào d à y īn l iàng :1.6 #0.14 @vol_up
+sh ēng y īn d à y ī d iǎn :1.6 #0.14 @vol_up
+y īn l iàng j iǎn :1.6 #0.14 @vol_down
+x iǎo d iǎn sh ēng :1.6 #0.14 @vol_down
+y īn l iàng x iǎo y ì d iǎn :1.6 #0.14 @vol_down
+d iào x iǎo y īn l iàng :1.6 #0.14 @vol_down
+sh ēng y īn x iǎo y ì d iǎn :1.6 #0.14 @vol_down
+j ìng y īn :1.6 #0.14 @mute
+j ìng y īn m ó sh ì :1.6 #0.14 @mute
+l iàng y ì d iǎn :1.6 #0.14 @bright_up
+d iào l iàng y ì d iǎn :1.6 #0.14 @bright_up
+p íng m ù l iàng y ì d iǎn :1.6 #0.14 @bright_up
+àn y ì d iǎn :1.6 #0.14 @bright_down
+d iào àn y ì d iǎn :1.6 #0.14 @bright_down
+p íng m ù àn y ì d iǎn :1.6 #0.14 @bright_down
+h uí zh uō m iàn :1.6 #0.14 @home
+f ǎn h uí zh uō m iàn :1.6 #0.14 @home
+h uí d ào zh uō m iàn :1.6 #0.14 @home
+h uí zh ǔ j iè m iàn :1.6 #0.14 @home
+f ǎn h uí zh ǔ j iè m iàn :1.6 #0.14 @home
+h uí zh ǔ y è :1.6 #0.14 @home
+d ǎ k āi sh è zh ì :1.6 #0.14 @open_settings
+x ì t ǒng sh è zh ì :1.6 #0.14 @open_settings
+sh è zh ì :1.6 #0.14 @open_settings
+d ǎ k āi y īn y uè :1.6 #0.14 @open_music
+t īng y īn y uè :1.6 #0.14 @open_music
+d ǎ k āi t óu p íng :1.6 #0.14 @open_cast
+t óu p íng :1.6 #0.14 @open_cast
+f ān q ié sh í zh ōng :1.6 #0.14 @open_tomato
+f ān q ié zh ōng :1.6 #0.14 @open_tomato
+d ǎ k āi f ān q ié zh ōng :1.6 #0.14 @open_tomato
+f ān q ié :1.6 #0.14 @open_tomato

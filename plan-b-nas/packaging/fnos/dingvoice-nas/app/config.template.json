@@ -1,0 +1,61 @@
+{
+  "_doc": "龙猫语音助手 · NAS 版（方案 B）fpk 首次启动模板：cmd/main 会复制为 ${TRIM_PKGVAR}/config.json 并把 __ADMIN_PASSWORD__ 替换为随机管理口令。相对路径在容器内按 /app 解析；模型在容器 /app/models，数据在 /app/data（挂载到 ${TRIM_PKGVAR}/data）。",
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8765,
+    "health_port": 8766,
+    "hb_s": 2,
+    "rx_timeout_s": 6,
+    "hello_timeout_s": 5,
+    "max_session_s": 20
+  },
+  "devices": [
+    {
+      "sn": "SN-DEMO-0001",
+      "token": "0123456789abcdef"
+    }
+  ],
+  "asr": {
+    "kind": "sherpa",
+    "mock_text": "息屏",
+    "mock_char_ms": 200,
+    "model_dir": "./models/streaming-zipformer",
+    "num_threads": 2,
+    "decoding_method": "greedy_search",
+    "provider": "cpu",
+    "rescore": {
+      "enabled": true,
+      "kind": "sense_voice",
+      "model_dir": "./models/sense-voice",
+      "num_threads": 4,
+      "use_itn": true,
+      "language": "zh"
+    }
+  },
+  "vad": {
+    "speech_db": -40.0,
+    "min_speech_ms": 120.0,
+    "silence_ms": 300.0,
+    "early_enabled": true,
+    "early_silence_ms": 160
+  },
+  "nlu": {
+    "commands": "./commands.json",
+    "contains_min_len": 3,
+    "fuzzy_min_len": 4,
+    "fuzzy_max_dist": 1,
+    "homophone": true
+  },
+  "log": {
+    "dir": "./data/logs",
+    "save_audio": false,
+    "audio_dir": "./data/audio"
+  },
+  "admin": {
+    "enabled": true,
+    "host": "0.0.0.0",
+    "port": 8767,
+    "password": "__ADMIN_PASSWORD__",
+    "registry": "./data/devices.json"
+  }
+}

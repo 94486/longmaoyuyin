@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+data/
+models/*
+!models/README.md
+config.json
+*.log

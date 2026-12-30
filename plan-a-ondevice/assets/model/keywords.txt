@@ -1,0 +1,52 @@
+l óng m āo l óng m āo :4.0 #0.03 @wake__龙猫龙猫
+g uān j ī :1.6 #0.14 @shutdown__关机
+q uè r èn g uān j ī :1.6 #0.14 @confirm_shutdown__确认关机
+q uè d ìng g uān j ī :1.6 #0.14 @confirm_shutdown__确定关机
+x ī p íng :1.6 #0.14 @screen_off__息屏
+g uān p íng :1.6 #0.14 @screen_off__关屏
+g uān b ì p íng m ù :1.6 #0.14 @screen_off__关闭屏幕
+x ī m iè p íng m ù :1.6 #0.14 @screen_off__熄灭屏幕
+z àn t íng :1.6 #0.14 @play_pause__暂停
+z àn t íng b ō f àng :1.6 #0.14 @play_pause__暂停播放
+j ì x ù b ō f àng :1.6 #0.14 @play_pause__继续播放
+t íng y ī x ià :1.6 #0.14 @play_pause__停一下
+x ià y ī sh ǒu :1.6 #0.14 @next__下一首
+x ià y ī q ū :1.6 #0.14 @next__下一曲
+x ià y ī sh ǒu g ē :1.6 #0.14 @next__下一首歌
+q iè g ē :1.6 #0.14 @next__切歌
+h uàn y ī sh ǒu :1.6 #0.14 @next__换一首
+sh àng y ī sh ǒu :1.6 #0.14 @prev__上一首
+sh àng y ī q ū :1.6 #0.14 @prev__上一曲
+sh àng y ī sh ǒu g ē :1.6 #0.14 @prev__上一首歌
+y īn l iàng j iā :1.6 #0.14 @vol_up__音量加
+d à d iǎn sh ēng :1.6 #0.14 @vol_up__大点声
+y īn l iàng d à y ī d iǎn :1.6 #0.14 @vol_up__音量大一点
+t iáo d à y īn l iàng :1.6 #0.14 @vol_up__调大音量
+sh ēng y īn d à y ī d iǎn :1.6 #0.14 @vol_up__声音大一点
+y īn l iàng j iǎn :1.6 #0.14 @vol_down__音量减
+x iǎo d iǎn sh ēng :1.6 #0.14 @vol_down__小点声
+y īn l iàng x iǎo y ì d iǎn :1.6 #0.14 @vol_down__音量小一点
+t iáo x iǎo y īn l iàng :1.6 #0.14 @vol_down__调小音量
+sh ēng y īn x iǎo y ì d iǎn :1.6 #0.14 @vol_down__声音小一点
+j ìng y īn m ó sh ì :1.6 #0.14 @mute__静音模式
+l iàng y ì d iǎn :1.6 #0.14 @bright_up__亮一点
+t iáo l iàng y ì d iǎn :1.6 #0.14 @bright_up__调亮一点
+p íng m ù l iàng y ì d iǎn :1.6 #0.14 @bright_up__屏幕亮一点
+àn y ì d iǎn :1.6 #0.14 @bright_down__暗一点
+t iáo àn y ì d iǎn :1.6 #0.14 @bright_down__调暗一点
+p íng m ù àn y ì d iǎn :1.6 #0.14 @bright_down__屏幕暗一点
+h uí zh uō m iàn :1.6 #0.14 @home__回桌面
+f ǎn h uí zh uō m iàn :1.6 #0.14 @home__返回桌面
+h uí d ào zh uō m iàn :1.6 #0.14 @home__回到桌面
+h uí zh ǔ j iè m iàn :1.6 #0.14 @home__回主界面
+f ǎn h uí zh ǔ j iè m iàn :1.6 #0.14 @home__返回主界面
+h uí zh ǔ y è :1.6 #0.14 @home__回主页
+d ǎ k āi sh è zh ì :1.6 #0.14 @open_settings__打开设置
+x ì t ǒng sh è zh ì :1.6 #0.14 @open_settings__系统设置
+d ǎ k āi y īn y uè :1.6 #0.14 @open_music__打开音乐
+t īng y īn y uè :1.6 #0.14 @open_music__听音乐
+b ō f àng y īn y uè :1.6 #0.14 @open_music__播放音乐
+d ǎ k āi t óu p íng :1.6 #0.14 @open_cast__打开投屏
+f ān q ié sh í zh ōng :1.6 #0.14 @open_tomato__番茄时钟
+f ān q ié zh ōng :1.6 #0.14 @open_tomato__番茄钟
+d ǎ k āi f ān q ié zh ōng :1.6 #0.14 @open_tomato__打开番茄钟

@@ -1,0 +1,22 @@
+l óng m āo l óng m āo :2.0 #0.10 @wake
+g uān j ī @shutdown
+q uè r èn g uān j ī @confirm_shutdown
+x ī p íng @screen_off
+g uān p íng @screen_off
+b ō f àng @play_pause
+z àn t íng @play_pause
+x ià y ī sh ǒu @next
+sh àng y ī sh ǒu @prev
+y īn l iàng j iā @vol_up
+d à d iǎn sh ēng @vol_up
+y īn l iàng j iǎn @vol_down
+x iǎo d iǎn sh ēng @vol_down
+j ìng y īn @mute
+l iàng y ì d iǎn @bright_up
+àn y ì d iǎn @bright_down
+h uí zh uō m iàn @home
+f ǎn h uí zh uō m iàn @home
+d ǎ k āi sh è zh ì @open_settings
+d ǎ k āi y īn y uè @open_music
+d ǎ k āi t óu p íng @open_cast
+f ān q ié sh í zh ōng @open_tomato

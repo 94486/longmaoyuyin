@@ -1,0 +1,62 @@
+{
+  "_doc": "方案 B NAS 服务端示例配置：复制为 config.json 后修改。devices 填设备 SN 与 token（16 位 hex，需与端侧设置页一致；启用 admin 后会导入 data/devices.json 注册表，之后以注册表为准）；admin.password 非空才启动管理页 http://<nas-ip>:8767/ ；asr.kind=mock 时无需模型即可跑通链路（识别文本固定为 mock_text），接真模型改为 sherpa 并把模型放到 asr.model_dir（含 tokens.txt 与 encoder/decoder/joiner onnx）；两遍识别：asr.rescore.enabled=true 并配置离线模型目录。相对路径按本文件所在目录解析。",
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8765,
+    "health_port": 8766,
+    "hb_s": 2,
+    "rx_timeout_s": 6,
+    "hello_timeout_s": 5,
+    "max_session_s": 20,
+    "drain_timeout_s": 5
+  },
+  "devices": [
+    {
+      "sn": "SN-DEMO-0001",
+      "token": "0123456789abcdef"
+    }
+  ],
+  "asr": {
+    "kind": "mock",
+    "mock_text": "息屏",
+    "mock_char_ms": 200,
+    "model_dir": "./models/streaming-zipformer",
+    "num_threads": 2,
+    "decoding_method": "greedy_search",
+    "provider": "cpu",
+    "rescore": {
+      "enabled": false,
+      "kind": "sense_voice",
+      "model_dir": "./models/sense-voice",
+      "num_threads": 4,
+      "use_itn": true,
+      "language": "zh"
+    }
+  },
+  "vad": {
+    "speech_db": -40.0,
+    "min_speech_ms": 120.0,
+    "silence_ms": 300.0,
+    "early_enabled": true,
+    "early_silence_ms": 160.0
+  },
+  "nlu": {
+    "commands": "./commands.json",
+    "contains_min_len": 3,
+    "fuzzy_min_len": 4,
+    "fuzzy_max_dist": 1,
+    "homophone": true
+  },
+  "log": {
+    "dir": "./data/logs",
+    "save_audio": false,
+    "audio_dir": "./data/audio"
+  },
+  "admin": {
+    "enabled": true,
+    "host": "0.0.0.0",
+    "port": 8767,
+    "password": "",
+    "registry": "./data/devices.json"
+  }
+}

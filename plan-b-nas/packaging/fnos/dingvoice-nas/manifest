@@ -1,0 +1,14 @@
+appname               = dingvoice-nas
+version               = {{VERSION}}
+display_name          = 龙猫语音助手 · NAS 版
+desc                  = <p>龙猫语音助手（方案 B）的局域网离线语音识别服务端：手机端说唤醒词「龙猫龙猫」+ 命令，NAS 负责流式识别、两遍纠错与命令解析，并把要执行的命令回执给端侧。</p><p>安装包自带 Docker 镜像与识别模型（流式 zipformer + SenseVoice 两遍），安装即用。端口：8765 设备协议、8766 健康检查、8767 管理页；仅限局域网使用，请勿映射到公网。</p>
+platform              = x86
+source                = thirdparty
+maintainer            = 94486
+distributor           = 94486
+desktop_uidir         = ui
+desktop_applaunchname = dingvoice-nas.Application
+service_port          = 8767
+checkport             = false
+ctl_stop              = true
+changelog             = 首个 fpk 安装包（服务端 0.4.0：真实流式 + SenseVoice 两遍识别、L1 设备管理页、设备注册表），内置 Docker 镜像与识别模型。

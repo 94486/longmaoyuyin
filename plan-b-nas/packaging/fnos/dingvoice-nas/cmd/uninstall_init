@@ -1,0 +1,4 @@
+#!/bin/bash
+# 卸载前：停掉并删除容器（数据目录 / 镜像保留，可重新安装复用；不需要时可在 Docker 页手动清理 dingvoice-nas 镜像）
+docker rm -f dingvoice-nas >/dev/null 2>&1
+exit 0

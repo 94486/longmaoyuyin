@@ -1,0 +1,18 @@
+# 仅供参考：fnOS 里由 cmd/main 用 docker run 管理容器（内置镜像、固定端口、挂载 ${TRIM_APPDEST}/models 与 ${TRIM_PKGVAR}/data）。
+# 想在普通 Linux 上用 compose 跑同一个镜像，可参考本文件与 server/docker-compose.yml。
+services:
+  dingvoice-nas:
+    image: dingvoice-nas:{{VERSION}}
+    container_name: dingvoice-nas
+    restart: unless-stopped
+    ports:
+      - "8765:8765"
+      - "8766:8766"
+      - "8767:8767"
+    environment:
+      - TZ=Asia/Shanghai
+    volumes:
+      - ./config.json:/app/config.json:ro
+      - ./commands.json:/app/commands.json:ro
+      - ./models:/app/models:ro
+      - ./data:/app/data

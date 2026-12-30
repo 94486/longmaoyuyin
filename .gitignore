@@ -1,0 +1,54 @@
+# ── Python / 缓存 ─────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# ── 构建产物 / 本地签名 ───────────────────────────────────────
+plan-a-ondevice/out/
+plan-a-ondevice/*.apk
+plan-a-ondevice/*.apk.idsig
+plan-a-ondevice/*.dex
+plan-a-ondevice/.build/
+*.jks
+*.keystore
+*.p12
+*.pfx
+
+# ── 本地评测语料 / 录音 / 截图 / 日志（体积大或含真机数据）─────
+plan-a-ondevice/m0_audio/
+plan-a-ondevice/dev_test/
+plan-a-ondevice/model_dl/
+plan-a-ondevice/*.log
+
+# ── 服务端本地配置 / 运行数据 / 大模型 ───────────────────────
+plan-b-nas/server/config.json
+plan-b-nas/server/data/
+plan-b-nas/server/models/*
+!plan-b-nas/server/models/README.md
+plan-b-nas/client/assets/model/*
+!plan-b-nas/client/assets/model/README.md
+
+# ── 打包产物（镜像 / fpk / 解包中间件 / 打包工具）──────────────
+plan-b-nas/dist/
+plan-b-nas/dist-fpk/
+plan-b-nas/packaging/fnos/.out/
+plan-b-nas/packaging/fnos/.build/
+plan-b-nas/packaging/fnos/bin/
+*.tar
+*.fpk
+
+# ── 第三方依赖：只保留构建必需的最小集，重复的大包不入库 ──────
+plan-a-ondevice/third_party/maven/lib-sherpa-onnx-6.25.21.aar
+plan-a-ondevice/third_party/maven/aar/jni/
+plan-a-ondevice/third_party/maven/ort/ort.aar
+plan-a-ondevice/third_party/maven/ort/jni/arm64-v8a/
+plan-a-ondevice/third_party/maven/ort/jni/x86/
+plan-a-ondevice/third_party/maven/ort/jni/x86_64/
+plan-a-ondevice/libs/arm64-v8a/
+
+# ── 系统杂项 ─────────────────────────────────────────────────
+.DS_Store
+Thumbs.db

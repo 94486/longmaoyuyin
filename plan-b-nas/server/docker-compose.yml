@@ -1,0 +1,25 @@
+services:
+  dingvoice-nas:
+    build:
+      context: .
+      args:
+        # 默认走清华 PyPI 镜像；要官方源可：PIP_INDEX_URL=https://pypi.org/simple docker compose build
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.tuna.tsinghua.edu.cn/simple}
+    image: dingvoice-nas:0.4.0
+    container_name: dingvoice-nas
+    restart: unless-stopped
+    ports:
+      - "8765:8765"   # 设备协议（TCP，协议 v1）
+      - "8766:8766"   # HTTP GET /health（仅局域网）
+      - "8767:8767"   # L1 管理页（仅局域网；admin.password 为空时不监听）
+    volumes:
+      - ./config.json:/app/config.json:ro     # 先 cp config.example.json config.json 并填 SN/token
+      - ./commands.json:/app/commands.json:ro # B 权威命令表：改了 docker compose restart 即生效，端侧无需重装
+      - ./models:/app/models:ro               # 识别模型（不进镜像）
+      - ./data:/app/data                      # 日志 data/logs/*.jsonl、数据 data/devices.json；save_audio=true 时音频落 data/audio
+    # 仅局域网使用：不要把 8765/8766/8767 映射到公网，路由器不做端口转发
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

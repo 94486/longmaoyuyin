@@ -1,0 +1,3 @@
+#!/bin/bash
+# 安装完成后：镜像在首次 start 时按需 docker load（见 cmd/main ensure_image；安装回调不承担 load，避免包管理器等待超时）
+exit 0

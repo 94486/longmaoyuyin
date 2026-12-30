@@ -1,0 +1,3 @@
+#!/bin/bash
+# 升级前：不主动破坏旧容器；新版本 start 时检测镜像名不一致会自动重建容器（见 cmd/main start）
+exit 0

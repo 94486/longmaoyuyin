@@ -1,0 +1,30 @@
+{
+  "_doc": "命令注册表（v2.3 基础能力框架）。id=命中标识；say=中文说法（生成 keywords.txt 用）；actions=动作序列（DSL，按顺序执行，遇失败即停）；cap=所需能力；risk=safe/confirm/dangerous；cat=界面分组。改完本文件后运行 python m1_gen_keywords.py 重新生成词表，再 bash build.sh。",
+  "version": 1,
+  "defaults": {"weight": 1.6, "threshold": 0.14},
+  "wake": {"id": "wake", "label": "唤醒", "say": ["龙猫龙猫"], "weight": 4.0, "threshold": 0.03},
+  "apps": {
+    "settings": {"pkg": "com.android.settings", "name": "设置"},
+    "music": {"pkg": "github.paroj.dsub2000", "name": "音乐"},
+    "cast": {"pkg": "com.weenas.castbay", "name": "投屏"},
+    "tomato": {"pkg": "org.nsh07.pomodoro", "name": "番茄时钟"}
+  },
+  "commands": [
+    {"id": "shutdown", "label": "关机", "cat": "系统", "say": ["关机"], "actions": ["power.shutdown"], "cap": "root", "risk": "confirm"},
+    {"id": "confirm_shutdown", "label": "确认关机", "cat": "系统", "say": ["确认关机", "确定关机"], "actions": [], "cap": "none", "risk": "confirm", "note": "由 VoiceService 的 CONFIRM 状态机处理，不直接执行动作"},
+    {"id": "screen_off", "label": "息屏", "cat": "系统", "say": ["息屏", "关屏", "关闭屏幕", "熄灭屏幕"], "actions": ["screen.off"], "cap": "root|admin", "risk": "safe"},
+    {"id": "play_pause", "label": "播放/暂停", "cat": "媒体", "say": ["暂停", "暂停播放", "继续播放", "停一下"], "actions": ["media.key play_pause"], "cap": "base", "risk": "safe"},
+    {"id": "next", "label": "下一首", "cat": "媒体", "say": ["下一首", "下一曲", "下一首歌", "切歌", "换一首"], "actions": ["media.key next"], "cap": "base", "risk": "safe"},
+    {"id": "prev", "label": "上一首", "cat": "媒体", "say": ["上一首", "上一曲", "上一首歌"], "actions": ["media.key prev"], "cap": "base", "risk": "safe"},
+    {"id": "vol_up", "label": "音量加", "cat": "媒体", "say": ["音量加", "大点声", "音量大一点", "调大音量", "声音大一点"], "actions": ["volume.delta music 1"], "cap": "base", "risk": "safe"},
+    {"id": "vol_down", "label": "音量减", "cat": "媒体", "say": ["音量减", "小点声", "音量小一点", "调小音量", "声音小一点"], "actions": ["volume.delta music -1"], "cap": "base", "risk": "safe"},
+    {"id": "mute", "label": "静音", "cat": "媒体", "say": ["静音模式"], "actions": ["volume.set music 0"], "cap": "base", "risk": "safe"},
+    {"id": "bright_up", "label": "亮一点", "cat": "显示", "say": ["亮一点", "调亮一点", "屏幕亮一点"], "actions": ["brightness.delta 25"], "cap": "perm:WRITE_SETTINGS", "risk": "safe"},
+    {"id": "bright_down", "label": "暗一点", "cat": "显示", "say": ["暗一点", "调暗一点", "屏幕暗一点"], "actions": ["brightness.delta -25"], "cap": "perm:WRITE_SETTINGS", "risk": "safe"},
+    {"id": "home", "label": "回桌面", "cat": "系统", "say": ["回桌面", "返回桌面", "回到桌面", "回主界面", "返回主界面", "回主页"], "actions": ["home"], "cap": "base", "risk": "safe"},
+    {"id": "open_settings", "label": "打开设置", "cat": "应用", "say": ["打开设置", "系统设置"], "actions": ["app.launch settings"], "cap": "base", "risk": "safe"},
+    {"id": "open_music", "label": "打开音乐", "cat": "应用", "say": ["打开音乐", "听音乐", "播放音乐"], "actions": ["app.launch music"], "cap": "base", "risk": "safe"},
+    {"id": "open_cast", "label": "打开投屏", "cat": "应用", "say": ["打开投屏"], "actions": ["app.launch cast"], "cap": "base", "risk": "safe"},
+    {"id": "open_tomato", "label": "番茄钟", "cat": "应用", "say": ["番茄时钟", "番茄钟", "打开番茄钟"], "actions": ["app.launch tomato"], "cap": "base", "risk": "safe"}
+  ]
+}

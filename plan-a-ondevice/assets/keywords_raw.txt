@@ -1,0 +1,22 @@
+龙猫龙猫 :2.0 #0.10 @wake
+关机 @shutdown
+确认关机 @confirm_shutdown
+息屏 @screen_off
+关屏 @screen_off
+播放 @play_pause
+暂停 @play_pause
+下一首 @next
+上一首 @prev
+音量加 @vol_up
+大点声 @vol_up
+音量减 @vol_down
+小点声 @vol_down
+静音 @mute
+亮一点 @bright_up
+暗一点 @bright_down
+回桌面 @home
+返回桌面 @home
+打开设置 @open_settings
+打开音乐 @open_music
+打开投屏 @open_cast
+番茄时钟 @open_tomato

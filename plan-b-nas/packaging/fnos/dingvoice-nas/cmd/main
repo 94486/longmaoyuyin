@@ -1,0 +1,159 @@
+#!/bin/bash
+# fnOS 生命周期脚本：本应用自带 Docker 容器，**不使用 docker-project 资源**。
+# （docker-project 会让 fnOS 在安装阶段就 compose up，此时内置镜像尚未 docker load，必然失败。）
+# 这里在 start 阶段接管：按需 load 内置镜像 → 首次生成配置 → docker run → 等 /health 就绪。
+# 退出码约定：0 = 正常/运行中，1 = 出错，3 = 未运行（status）。
+set +e
+
+CONTAINER="dingvoice-nas"
+IMAGE="dingvoice-nas:{{VERSION}}"
+
+# 三段端口固定（端侧 B 与 ADMIN 都按这套约定），不跟随 TRIM_SERVICE_PORT
+PORT_TCP=8765
+PORT_HEALTH=8766
+PORT_ADMIN=8767
+
+PKGVAR="${TRIM_PKGVAR:-/var/lib/dingvoice-nas}"
+APPDEST="${TRIM_APPDEST:-/var/apps/dingvoice-nas/target}"
+DATA_DIR="$PKGVAR/data"
+CONFIG="$PKGVAR/config.json"
+COMMANDS="$PKGVAR/commands.json"
+MODELS="$APPDEST/models"
+TAR="$APPDEST/docker/dingvoice-nas-image.tar"
+LOG="$PKGVAR/main.log"
+MARKER="$PKGVAR/image.marker"
+
+mkdir -p "$PKGVAR" "$DATA_DIR/logs" "$DATA_DIR/audio" 2>/dev/null
+
+log() { echo "$(date '+%Y-%m-%d %H:%M:%S') $*" >> "$LOG" 2>&1; }
+
+fail() {
+    log "ERROR: $*"
+    echo "dingvoice-nas: $*" > "${TRIM_TEMP_LOGFILE:-/dev/null}" 2>/dev/null
+    exit 1
+}
+
+is_running() {
+    docker inspect -f '{{.State.Running}}' "$CONTAINER" 2>/dev/null | grep -q true
+}
+
+running_image() {
+    docker inspect -f '{{.Config.Image}}' "$CONTAINER" 2>/dev/null
+}
+
+# 内置镜像：用 tar 的 大小_修改时间 做标记，避免每次 status 轮询都重新 load
+ensure_image() {
+    if [ ! -f "$TAR" ]; then
+        docker image inspect "$IMAGE" >/dev/null 2>&1 && return 0
+        fail "本机没有 $IMAGE，包内也没有 $TAR（安装包不完整？）"
+    fi
+
+    local want marker
+    want="$(stat -c '%s_%Y' "$TAR" 2>/dev/null)"
+    marker="$(cat "$MARKER" 2>/dev/null)"
+    if [ -n "$want" ] && [ "$marker" = "$want" ] && docker image inspect "$IMAGE" >/dev/null 2>&1; then
+        return 0
+    fi
+
+    log "docker load $TAR"
+    docker load -i "$TAR" >> "$LOG" 2>&1
+    log "docker load exit=$?"
+
+    if ! docker image inspect "$IMAGE" >/dev/null 2>&1; then
+        # 打包时 tag 与版本不一致的兜底：从已有 dingvoice-nas:* 里挑一个补别名
+        local cand
+        cand="$(docker images --format '{{.Repository}}:{{.Tag}}' 2>/dev/null | grep '^dingvoice-nas:' | head -1)"
+        [ -n "$cand" ] && docker tag "$cand" "$IMAGE" >/dev/null 2>&1
+    fi
+
+    docker image inspect "$IMAGE" >/dev/null 2>&1 || fail "加载后仍找不到 $IMAGE，详情见 $LOG"
+    [ -n "$want" ] && echo "$want" > "$MARKER"
+    return 0
+}
+
+# 首次启动：从模板生成 config.json（随机 10 位 hex 管理口令）与 commands.json
+ensure_config() {
+    if [ ! -f "$CONFIG" ]; then
+        [ -f "$APPDEST/config.template.json" ] || fail "缺少配置模板 $APPDEST/config.template.json"
+        cp "$APPDEST/config.template.json" "$CONFIG"
+        local pw
+        pw="$(od -An -N5 -tx1 /dev/urandom 2>/dev/null | tr -d ' \n')"
+        [ -n "$pw" ] || pw="ding${RANDOM}${RANDOM}"
+        sed -i "s|__ADMIN_PASSWORD__|${pw}|" "$CONFIG"
+        chmod 600 "$CONFIG" 2>/dev/null
+        log "first run: generated $CONFIG ; ADMIN PASSWORD = $pw"
+    fi
+    if [ ! -f "$COMMANDS" ]; then
+        [ -f "$APPDEST/commands.json" ] || fail "缺少命令表模板 $APPDEST/commands.json"
+        cp "$APPDEST/commands.json" "$COMMANDS"
+    fi
+    [ -d "$MODELS/streaming-zipformer" ] || fail "缺少模型目录 $MODELS/streaming-zipformer（安装包不完整？）"
+    [ -d "$MODELS/sense-voice" ] || fail "缺少模型目录 $MODELS/sense-voice（安装包不完整？）"
+}
+
+start() {
+    # 同版本容器已在跑：直接返回。升级后旧容器可能还在跑旧镜像 → 重建。
+    if is_running && [ "$(running_image)" = "$IMAGE" ]; then
+        log "already running ($IMAGE)"
+        exit 0
+    fi
+    docker rm -f "$CONTAINER" >/dev/null 2>&1
+
+    ensure_image || exit 1
+    ensure_config || exit 1
+    mkdir -p "$DATA_DIR/logs" "$DATA_DIR/audio"
+
+    # bridge + 固定端口映射（局域网直连；桌面图标指向 http://<NAS-IP>:8767/）
+    log "=== start === image=$IMAGE apdest=$APPDEST pkgvar=$PKGVAR arch=${TRIM_SYS_ARCH:-unset} ver=${TRIM_APPVER:-unset}"
+    docker run -d \
+        --name "$CONTAINER" \
+        --restart unless-stopped \
+        -p "${PORT_TCP}:${PORT_TCP}" \
+        -p "${PORT_HEALTH}:${PORT_HEALTH}" \
+        -p "${PORT_ADMIN}:${PORT_ADMIN}" \
+        -e TZ=Asia/Shanghai \
+        --log-driver json-file \
+        --log-opt max-size=10m \
+        --log-opt max-file=3 \
+        -v "$CONFIG:/app/config.json:ro" \
+        -v "$COMMANDS:/app/commands.json:ro" \
+        -v "$MODELS:/app/models:ro" \
+        -v "$DATA_DIR:/app/data" \
+        "$IMAGE" >> "$LOG" 2>&1
+
+    # 等它真的能应答，而不是只看容器在不在（加载两个模型 + 初始化 NLU 要几秒）
+    local i ready=0
+    for i in $(seq 1 60); do
+        is_running || break
+        if docker exec "$CONTAINER" python -c "import sys,urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8766/health', timeout=2).status == 200 else 1)" >/dev/null 2>&1; then
+            ready=1
+            break
+        fi
+        sleep 1
+    done
+    log "health ready=$ready"
+
+    if is_running && [ "$ready" = "1" ]; then
+        log "started ok"
+        exit 0
+    fi
+
+    # 失败时把容器日志一起留下来，方便在应用中心/SSH 里定位
+    log "container logs:"
+    docker logs --tail 50 "$CONTAINER" >> "$LOG" 2>&1
+    fail "容器没起来或 /health 未就绪（详情见 $LOG）"
+}
+
+stop() {
+    log "stop"
+    docker stop "$CONTAINER" >> "$LOG" 2>&1
+    docker rm -f "$CONTAINER" >> "$LOG" 2>&1
+    exit 0
+}
+
+case "$1" in
+    start)  start ;;
+    stop)   stop ;;
+    status) is_running && exit 0 || exit 3 ;;
+    *)      echo "unknown command: $1" >&2; exit 1 ;;
+esac

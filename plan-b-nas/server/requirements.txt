@@ -1,0 +1,7 @@
+# 方案 B NAS 服务端依赖（Python 3.11+，x86_64 Linux）
+# 核心（net/session/nlu/vad/protocol/admin）只用 Python 标准库；
+# sherpa-onnx + numpy 供 asr.kind=sherpa 的真实识别使用；
+# pypinyin 供 NLU 同音/近音兜底（缺失时服务端自动关闭该功能）。
+sherpa-onnx==2.0.4
+numpy>=1.26
+pypinyin>=0.50

@@ -1,0 +1,11 @@
+#!/bin/bash
+# 安装前检查：必须有 Docker（fnOS 的「Docker」应用已安装并启用）
+set +e
+
+fail() {
+    echo "dingvoice-nas: $*" > "${TRIM_TEMP_LOGFILE:-/dev/null}" 2>/dev/null
+    exit 1
+}
+
+command -v docker >/dev/null 2>&1 || fail "未找到 docker，请先在 fnOS 中安装并启用「Docker」应用"
+exit 0
